@@ -1,0 +1,855 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy: #111b2b;
+  --gold: #b89a69;
+  --paper: #fffdf8;
+  --sage: #78877d;
+  --ink: #5f6d64;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 15%, #2a3b53, #111b2b 65%);
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+button, a {
+  font: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 8% 20%, #c9a66b18, transparent 25%),
+    radial-gradient(circle at 92% 78%, #d9a5a015, transparent 30%);
+}
+
+/* PORTADA */
+
+.cover {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 30px 18px;
+  color: #f8f0e4;
+}
+
+.cover-frame {
+  width: min(100%, 460px);
+  min-height: 680px;
+  padding: 48px 22px 35px;
+  border: 1px solid var(--gold);
+  outline: 1px solid #b99a6855;
+  outline-offset: 7px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff05;
+}
+
+.eyebrow, .small-gold, .hint {
+  font-size: 9px;
+  letter-spacing: 2.3px;
+  color: #d8c49e;
+}
+
+.monogram {
+  width: 86px;
+  height: 86px;
+  margin: 38px 0 25px;
+  border: 1px solid var(--gold);
+  outline: 1px solid #b99a6877;
+  outline-offset: 5px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #e6d0a7;
+  font: 42px "Cormorant Garamond", serif;
+}
+
+.cover h1 {
+  margin-top: 17px;
+  font: 500 clamp(46px, 11vw, 62px)/1.05 "Cormorant Garamond", serif;
+}
+
+.cover h1 em {
+  color: #dfc69d;
+}
+
+.ornament {
+  margin: 22px 0 15px;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.cover-copy {
+  font: 16px/1.8 "Cormorant Garamond", serif;
+  color: #e4ddcf;
+}
+
+/* SOBRE */
+
+.envelope-scene {
+  width: min(270px, 85%);
+  height: 155px;
+  margin: 35px auto 22px;
+  perspective: 900px;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold);
+  background: linear-gradient(145deg, #34455d, #152238);
+}
+
+.letter {
+  position: absolute;
+  z-index: 1;
+  width: 85%;
+  height: 94%;
+  left: 7.5%;
+  top: -2%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #a7895b;
+  background: var(--paper);
+  transition: transform 1s ease;
+}
+
+.letter span {
+  font: 43px "Cormorant Garamond", serif;
+}
+
+.letter small {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.env-front {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: #1b2a40;
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+
+.env-flap {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: #35465d;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top center;
+  transition: transform .9s ease;
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border: 2px solid #e5c994;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #f0d9a9, #a77d43);
+  color: #49371e;
+  font: 700 17px "Cormorant Garamond", serif;
+  transition: opacity .3s;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  transform: translateY(-90px);
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+/* BOTONES */
+
+.open-btn, .back-btn {
+  padding: 14px 23px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: #ead8b7;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.open-btn span {
+  margin-left: 12px;
+  font-size: 16px;
+}
+
+.open-btn:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: 8px;
+}
+
+/* CARTA */
+
+.invitation {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 25px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: appear .8s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.invitation-card {
+  width: min(100%, 1100px);
+  padding: 14px;
+  background: linear-gradient(135deg, #e9d8b8, #98794d, #f0dfbd, #a18355);
+  box-shadow: 0 22px 60px #0008;
+}
+
+.card-border {
+  position: relative;
+  overflow: hidden;
+  min-height: 900px;
+  padding: 60px 65px;
+  border: 1px solid #c3a474;
+  outline: 1px solid #c3a474;
+  outline-offset: -8px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #fff 0%, transparent 50%),
+    var(--paper);
+  text-align: center;
+}
+
+/* FLORES */
+
+.corner {
+  position: absolute;
+  color: #c48f8b;
+  font-size: 47px;
+  opacity: .55;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.corner-tl { top: 18px; left: 20px; }
+.corner-tr { top: 18px; right: 20px; transform: scaleX(-1); }
+.corner-bl { bottom: 18px; left: 20px; transform: rotate(180deg); }
+.corner-br { bottom: 18px; right: 20px; transform: rotate(180deg) scaleX(-1); }
+
+/* INTRODUCCIÓN */
+
+.intro {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 42px;
+}
+
+.eyebrow.light {
+  color: #829087;
+  margin-bottom: 15px;
+}
+
+.intro > p:last-child {
+  font: italic 22px/1.5 "Cormorant Garamond", serif;
+  color: #829087;
+}
+
+/* PADRES */
+
+.parents {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 42px;
+}
+
+.parents h2 {
+  font: italic 25px "Cormorant Garamond", serif;
+  color: #7e8d83;
+  margin-bottom: 22px;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 22px;
+}
+
+.parent-names {
+  justify-items: center;
+}
+
+.parent-names p {
+  width: 100%;
+  max-width: 230px;
+  font: 500 21px/1.6 "Cormorant Garamond", serif;
+  color: #66746b;
+  text-align: center;
+}
+
+/* GRADUADO */
+
+.graduate {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font: 600 11px "DM Sans", sans-serif;
+  letter-spacing: 2.7px;
+  color: #829087;
+}
+
+.graduate h1 {
+  margin: 18px auto 20px;
+  color: #a98b70;
+  font: 400 clamp(62px, 8vw, 96px)/1.2 "Great Vibes", cursive;
+}
+
+.message {
+  max-width: 650px;
+  margin: 0 auto 42px;
+  color: #849188;
+  font: italic 22px/1.55 "Cormorant Garamond", serif;
+}
+
+/* FECHA Y HORA */
+
+.event-details {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 42px;
+  padding: 25px 15px;
+  border-top: 1px solid #d8cdbb;
+  border-bottom: 1px solid #d8cdbb;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.section-label.full {
+  grid-column: 1 / -1;
+  margin-bottom: 20px;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.detail.date {
+  border-right: 1px solid #d8cdbb;
+}
+
+.detail-caption {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #829087;
+}
+
+.detail strong {
+  font: 400 64px/1 "Cormorant Garamond", serif;
+  color: #819087;
+}
+
+.time strong {
+  font-size: 45px;
+  color: #65746a;
+}
+
+/* PADRINOS */
+
+.sponsors {
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto 42px;
+}
+
+.sponsor-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+}
+
+.sponsor-columns > div {
+  min-width: 0;
+  min-height: 135px;
+  padding: 22px 14px;
+  border-top: 1px solid #d7cbb7;
+  border-bottom: 1px solid #d7cbb7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.sponsor-columns h2 {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 13px/1.5 "Cormorant Garamond", serif;
+  letter-spacing: 1px;
+  color: #7d8b82;
+  margin-bottom: 10px;
+}
+
+.sponsor-columns p {
+  width: 100%;
+  font: 500 20px/1.6 "Cormorant Garamond", serif;
+  color: #6f7c73;
+}
+
+.amp {
+  display: block;
+  color: var(--gold);
+  font: 20px "Cormorant Garamond", serif;
+  margin: 4px;
+}
+
+/* UBICACIÓN */
+
+.venue {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 35px;
+  padding: 30px 18px;
+  background: #f4f1e9;
+  border-top: 1px solid #d4c5a8;
+  border-bottom: 1px solid #d4c5a8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.flourish {
+  font-size: 27px;
+  color: #9ba58e;
+}
+
+.venue .section-label {
+  margin: 9px 0;
+}
+
+.venue h2 {
+  font: 500 36px/1.2 "Cormorant Garamond", serif;
+  color: #75847a;
+  margin: 12px 0;
+}
+
+.venue > p:not(.section-label) {
+  font: italic 20px/1.5 "Cormorant Garamond", serif;
+  color: #849188;
+}
+
+.map-btn {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 19px;
+  padding: 14px 24px;
+  background: #18243a;
+  border: 1px solid var(--gold);
+  color: #f4e6ca;
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* DESPEDIDA */
+
+.footer {
+  width: 100%;
+  margin-top: 25px;
+  color: #89958b;
+  font: italic 20px/1.5 "Cormorant Garamond", serif;
+  text-align: center;
+}
+
+.footer small {
+  display: block;
+  margin-top: 13px;
+  font: 9px "DM Sans", sans-serif;
+  letter-spacing: 2.5px;
+}
+
+/* BOTÓN DE MÚSICA */
+
+.music-wrap {
+  position: fixed;
+  z-index: 100;
+  right: 16px;
+  bottom: 22px;
+}
+
+.music-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 19px;
+  border: 1px solid #b99a68;
+  border-radius: 35px;
+  background: #172238;
+  color: #efdfc0;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.music-btn span:first-child {
+  font-size: 17px;
+}
+
+/* BOTÓN VOLVER */
+
+.back-btn {
+  margin: 22px auto 10px;
+}
+
+/* CELULAR VERTICAL */
+
+@media (max-width: 650px) and (orientation: portrait) {
+
+  .cover {
+    padding: 25px 17px;
+  }
+
+  .cover-frame {
+    min-height: 630px;
+    padding: 38px 20px;
+  }
+
+  .monogram {
+    margin: 30px 0 22px;
+  }
+
+  .invitation {
+    padding: 18px 8px;
+  }
+
+  .invitation-card {
+    padding: 8px;
+  }
+
+  .card-border {
+    min-height: auto;
+    padding: 48px 17px 40px;
+  }
+
+  .corner {
+    font-size: 32px;
+  }
+
+  .corner-tl { top: 13px; left: 13px; }
+  .corner-tr { top: 13px; right: 13px; }
+  .corner-bl { bottom: 13px; left: 13px; }
+  .corner-br { bottom: 13px; right: 13px; }
+
+  .intro {
+    margin-bottom: 34px;
+    padding: 0 10px;
+  }
+
+  .intro > p:last-child {
+    font-size: 19px;
+  }
+
+  .parents {
+    margin-bottom: 34px;
+  }
+
+  .parents h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+  }
+
+  .parent-names {
+    gap: 12px;
+  }
+
+  .parent-names p {
+    font-size: 16px;
+    padding: 0 3px;
+  }
+
+  .graduate h1 {
+    font-size: clamp(54px, 13vw, 69px);
+    line-height: 1.25;
+    margin: 13px auto 18px;
+  }
+
+  .message {
+    font-size: 18px;
+    margin-bottom: 34px;
+  }
+
+  .event-details {
+    padding: 20px 4px;
+    margin-bottom: 34px;
+  }
+
+  .section-label.full {
+    margin-bottom: 17px;
+  }
+
+  .detail strong {
+    font-size: 50px;
+  }
+
+  .time strong {
+    font-size: 34px;
+  }
+
+  .detail-caption {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  .sponsors {
+    margin-bottom: 34px;
+  }
+
+  .sponsor-columns {
+    gap: 12px;
+  }
+
+  .sponsor-columns > div {
+    min-height: 125px;
+    padding: 17px 7px;
+  }
+
+  .sponsor-columns h2 {
+    min-height: 38px;
+    font-size: 11px;
+  }
+
+  .sponsor-columns p {
+    font-size: 16px;
+  }
+
+  .venue {
+    padding: 24px 10px;
+    margin-bottom: 27px;
+  }
+
+  .venue h2 {
+    font-size: 31px;
+  }
+
+  .venue > p:not(.section-label) {
+    font-size: 18px;
+  }
+
+  .footer {
+    font-size: 18px;
+  }
+
+  .music-wrap {
+    right: 12px;
+    bottom: 15px;
+  }
+}
+
+/* CELULAR HORIZONTAL */
+
+@media (orientation: landscape) and (max-height: 600px) {
+
+  .cover {
+    padding: 20px;
+  }
+
+  .cover-frame {
+    min-height: auto;
+    padding: 28px 20px;
+  }
+
+  .monogram {
+    margin: 20px 0;
+  }
+
+  .envelope-scene {
+    margin: 20px auto;
+  }
+
+  .invitation {
+    padding: 12px;
+  }
+
+  .invitation-card {
+    width: 100%;
+    max-width: 1100px;
+    padding: 10px;
+  }
+
+  .card-border {
+    min-height: 0;
+    padding: 40px 35px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "intro intro"
+      "parents graduate"
+      "date graduate"
+      "sponsors venue"
+      "footer footer";
+    align-items: center;
+    column-gap: 30px;
+    row-gap: 24px;
+  }
+
+  .intro { grid-area: intro; margin: 0; }
+  .parents { grid-area: parents; margin: 0; width: 100%; }
+  .graduate { grid-area: graduate; margin: 0; width: 100%; }
+  .event-details { grid-area: date; margin: 0; width: 100%; }
+  .sponsors { grid-area: sponsors; margin: 0; width: 100%; }
+  .venue { grid-area: venue; margin: 0; width: 100%; }
+  .footer { grid-area: footer; margin: 0; }
+
+  .graduate h1 {
+    font-size: clamp(43px, 6vw, 70px);
+  }
+
+  .message {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .parents h2 {
+    font-size: 21px;
+  }
+
+  .parent-names p {
+    font-size: 17px;
+  }
+
+  .detail strong {
+    font-size: 50px;
+  }
+
+  .time strong {
+    font-size: 35px;
+  }
+
+  .sponsor-columns {
+    gap: 15px;
+  }
+
+  .sponsor-columns > div {
+    min-height: 120px;
+  }
+
+  .sponsor-columns h2 {
+    font-size: 11px;
+  }
+
+  .sponsor-columns p {
+    font-size: 16px;
+  }
+
+  .venue h2 {
+    font-size: 29px;
+  }
+
+  .venue > p:not(.section-label) {
+    font-size: 17px;
+  }
+}
+
+/* PANTALLAS GRANDES */
+
+@media (min-width: 900px) and (orientation: landscape) {
+
+  .card-border {
+    padding: 65px 75px;
+  }
+
+  .invitation-card {
+    max-width: 1100px;
+  }
+
+  .graduate h1 {
+    font-size: clamp(75px, 8vw, 105px);
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
